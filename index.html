@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A soft, playful happy birthday website with photos, music, wishes, and mini games."
+    />
+    <title>Happy Birthday, Apuuu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="petal-field" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Go to top">
+        <span class="brand-mark">HB</span>
+        <span>For Apuuu</span>
+      </a>
+      <nav class="nav-links" aria-label="Birthday sections">
+        <a href="#memories">Photos</a>
+        <a href="#letter">Letter</a>
+        <a href="#games">Games</a>
+      </nav>
+      <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+        <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="musicLabel">Play song</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero-section" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <p class="eyebrow">A tiny universe made just for Apuuu</p>
+          <h1 id="heroTitle">Happy Birthday, Apuuu.</h1>
+          <p class="hero-note">
+            Today is not just about cake, candles, and cute pictures. It is about
+            celebrating Apuuu, the girl who makes ordinary days feel soft, brave,
+            and magical.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-action" href="#letter">Read Apuuu's letter</a>
+            <a class="ghost-action" href="#games">Play a little</a>
+          </div>
+        </div>
+
+        <div class="hero-collage" aria-label="Birthday photo collage placeholders">
+          <figure class="photo-card photo-card-large">
+            <img src="./images/smile.jpg" alt="Add your favorite photo here" />
+            <figcaption>Apuuu's favorite smile</figcaption>
+          </figure>
+          <figure class="photo-card tilted-left">
+            <img src="./images/memory.jpg" alt="Add a sweet memory here" />
+            <figcaption>Our softest memory</figcaption>
+          </figure>
+          <figure class="photo-card tilted-right">
+            <img src="./images/sparkle.jpg" alt="Add another birthday photo here" />
+            <figcaption>Birthday sparkle</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="countdown-band" aria-label="Birthday celebration details">
+        <div>
+          <span class="stat-number" id="heartCount">0</span>
+          <span class="stat-label">floating wishes sent</span>
+        </div>
+        <div>
+          <span class="stat-number">365</span>
+          <span class="stat-label">more days to love Apuuu louder</span>
+        </div>
+        <div>
+          <span class="stat-number">1</span>
+          <span class="stat-label">Apuuu, queen of today</span>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="memories" aria-labelledby="memoriesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">A little gallery</p>
+          <h2 id="memoriesTitle">Places for Apuuu's cutest photos</h2>
+        </div>
+        <div class="memory-grid">
+          <figure class="memory-card">
+            <img src="./images/smile-fix.jpg" alt="Add photo one" />
+            <figcaption>The smile that fixes my whole day.</figcaption>
+          </figure>
+          <figure class="memory-card">
+            <img src="./images/proof.jpg" alt="Add photo two" />
+            <figcaption>A tiny proof that life can be this sweet.</figcaption>
+          </figure>
+          <figure class="memory-card">
+            <img src="./images/written.jpg" alt="Add photo three" />
+            <figcaption>My favorite chapter, still being written.</figcaption>
+          </figure>
+          <figure class="memory-card">
+            <img src="./images/memory-2.jpg" alt="Add photo four" />
+            <figcaption>The kind of moment I want to keep forever.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="letter-section" id="letter" aria-labelledby="letterTitle">
+        <div class="letter-shell">
+          <p class="eyebrow">From me to you</p>
+          <h2 id="letterTitle">A birthday note for Apuuu, the girl I believe in</h2>
+          <div class="letter-copy">
+            <p>
+              Apuuu, I hope this year reminds you how powerful you are. You have
+              this rare way of carrying kindness without losing your fire, and that
+              is something the world needs more than it knows. Even on the days when
+              you doubt yourself, I see your strength, your patience, and the quiet
+              courage you bring into everything you care about.
+            </p>
+            <p>
+              May this birthday open doors you were once afraid to knock on. May your
+              dreams become less distant, your confidence become louder, and your heart
+              stay protected from anything that forgets how precious it is. You deserve
+              love that feels peaceful, growth that feels exciting, and wins that make
+              you stop for a second and say, "I really did that."
+            </p>
+            <p>
+              I am so proud of the person you are becoming, Apuuu. Keep choosing yourself,
+              keep laughing loudly, keep glowing in your own strange and beautiful way.
+              I will always be cheering for you, not just today, but in every season
+              where you need someone to remind you that you are capable of more than
+              you think.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-wrap" id="games" aria-labelledby="gamesTitle">
+        <div class="section-heading">
+          <p class="eyebrow">Tiny games</p>
+          <h2 id="gamesTitle">Playful little birthday surprises</h2>
+        </div>
+
+        <div class="game-layout">
+          <article class="game-panel">
+            <div class="game-title-row">
+              <div>
+                <h3>Catch the Hearts</h3>
+                <p>Tap the floating hearts before the timer runs out.</p>
+              </div>
+              <span class="score-pill"><span id="catchScore">0</span> pts</span>
+            </div>
+            <div class="heart-game" id="heartGame" aria-label="Catch the hearts game">
+              <button class="start-game" id="startCatchGame" type="button">Start</button>
+              <span class="timer-pill" id="catchTimer">20s</span>
+            </div>
+          </article>
+
+          <article class="game-panel">
+            <div class="game-title-row">
+              <div>
+                <h3>Memory Match</h3>
+                <p>Find all the matching birthday symbols.</p>
+              </div>
+              <span class="score-pill"><span id="matchMoves">0</span> moves</span>
+            </div>
+            <div class="memory-game" id="memoryGame" aria-label="Birthday memory matching game"></div>
+            <button class="reset-button" id="resetMemory" type="button">Shuffle cards</button>
+          </article>
+
+          <article class="game-panel wish-panel">
+            <div class="game-title-row">
+              <div>
+                <h3>Wish Jar</h3>
+                <p>Open a random wish whenever Apuuu needs a soft push.</p>
+              </div>
+            </div>
+            <div class="wish-jar" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p class="wish-text" id="wishText">
+              Apuuu, you are allowed to outgrow every version of life that became too small for you.
+            </p>
+            <button class="primary-action compact" id="newWish" type="button">Open a wish</button>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Made with too much love, soft colors, and one very lucky heart.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
