@@ -1,12 +1,19 @@
 const musicToggle = document.querySelector("#musicToggle");
 const musicLabel = document.querySelector("#musicLabel");
-const heartCount = document.querySelector("#heartCount");
 const petalField = document.querySelector(".petal-field");
+const revealButton = document.querySelector("#revealAnniversary");
 
 let audioContext;
 let melodyTimer;
 let isMusicPlaying = false;
-let wishesSent = 0;
+
+if (revealButton) {
+  revealButton.addEventListener("click", () => {
+    document.body.classList.remove("page-birthday");
+    document.body.classList.add("page-anniversary");
+    revealButton.hidden = true;
+  });
+}
 
 const melody = [
   ["G4", 0.28],
@@ -105,20 +112,22 @@ async function toggleMusic(forcePlay = false) {
   }
 }
 
-musicToggle.addEventListener("click", () => toggleMusic());
-window.addEventListener(
-  "pointerdown",
-  (event) => {
-    if (event.target.closest("#musicToggle")) return;
-    toggleMusic(true);
-  },
-  { once: true }
-);
-window.addEventListener("load", () => {
-  toggleMusic(true).catch(() => {
-    musicLabel.textContent = "Tap for song";
+if (musicToggle && musicLabel) {
+  musicToggle.addEventListener("click", () => toggleMusic());
+  window.addEventListener(
+    "pointerdown",
+    (event) => {
+      if (event.target.closest("#musicToggle")) return;
+      toggleMusic(true);
+    },
+    { once: true }
+  );
+  window.addEventListener("load", () => {
+    toggleMusic(true).catch(() => {
+      musicLabel.textContent = "Tap for song";
+    });
   });
-});
+}
 
 function buildPlaceholder(label) {
   const svg = `
@@ -150,11 +159,7 @@ document.querySelectorAll("img").forEach((image) => {
     image.src = buildPlaceholder(image.alt || "Add photo");
   };
 
-  image.addEventListener(
-    "error",
-    setPlaceholder,
-    { once: true }
-  );
+  image.addEventListener("error", setPlaceholder, { once: true });
 
   if (image.complete && image.naturalWidth === 0) {
     setPlaceholder();
@@ -179,13 +184,24 @@ const catchGame = document.querySelector("#heartGame");
 const startCatchGame = document.querySelector("#startCatchGame");
 const catchScore = document.querySelector("#catchScore");
 const catchTimer = document.querySelector("#catchTimer");
+const memoryGame = document.querySelector("#memoryGame");
+const resetMemory = document.querySelector("#resetMemory");
+const matchMoves = document.querySelector("#matchMoves");
+const symbols = ["B", "D", "A", "Y", "L", "V"];
+
 let catchInterval;
 let timerInterval;
 let catchRunning = false;
 let catchPoints = 0;
 let catchSeconds = 20;
+let flippedCards = [];
+let lockBoard = false;
+let moves = 0;
 
 function updateWishCount() {
+  const heartCount = document.querySelector("#heartCount");
+  if (!heartCount) return;
+  let wishesSent = Number(heartCount.textContent || 0);
   wishesSent += 1;
   heartCount.textContent = wishesSent;
 }
@@ -217,30 +233,24 @@ function stopCatchGame() {
   catchGame.querySelectorAll(".floating-heart").forEach((heart) => heart.remove());
 }
 
-startCatchGame.addEventListener("click", () => {
-  if (catchRunning) return;
-  catchRunning = true;
-  catchPoints = 0;
-  catchSeconds = 20;
-  catchScore.textContent = catchPoints;
-  catchTimer.textContent = `${catchSeconds}s`;
-  startCatchGame.hidden = true;
-  spawnHeart();
-  catchInterval = window.setInterval(spawnHeart, 650);
-  timerInterval = window.setInterval(() => {
-    catchSeconds -= 1;
+if (catchGame && startCatchGame && catchScore && catchTimer) {
+  startCatchGame.addEventListener("click", () => {
+    if (catchRunning) return;
+    catchRunning = true;
+    catchPoints = 0;
+    catchSeconds = 20;
+    catchScore.textContent = catchPoints;
     catchTimer.textContent = `${catchSeconds}s`;
-    if (catchSeconds <= 0) stopCatchGame();
-  }, 1000);
-});
-
-const memoryGame = document.querySelector("#memoryGame");
-const resetMemory = document.querySelector("#resetMemory");
-const matchMoves = document.querySelector("#matchMoves");
-const symbols = ["B", "D", "A", "Y", "L", "V"];
-let flippedCards = [];
-let lockBoard = false;
-let moves = 0;
+    startCatchGame.hidden = true;
+    spawnHeart();
+    catchInterval = window.setInterval(spawnHeart, 650);
+    timerInterval = window.setInterval(() => {
+      catchSeconds -= 1;
+      catchTimer.textContent = `${catchSeconds}s`;
+      if (catchSeconds <= 0) stopCatchGame();
+    }, 1000);
+  });
+}
 
 function shuffle(items) {
   return [...items].sort(() => Math.random() - 0.5);
@@ -253,12 +263,11 @@ function buildMemoryGame() {
   matchMoves.textContent = moves;
   memoryGame.innerHTML = "";
 
-  shuffle([...symbols, ...symbols]).forEach((symbol, index) => {
+  shuffle([...symbols, ...symbols]).forEach((symbol) => {
     const card = document.createElement("button");
     card.className = "match-card";
     card.type = "button";
     card.dataset.symbol = symbol;
-    card.dataset.index = index;
     card.textContent = "?";
     card.setAttribute("aria-label", "Hidden birthday card");
     card.addEventListener("click", () => flipCard(card));
@@ -298,8 +307,10 @@ function flipCard(card) {
   }, 720);
 }
 
-resetMemory.addEventListener("click", buildMemoryGame);
-buildMemoryGame();
+if (memoryGame && resetMemory && matchMoves) {
+  buildMemoryGame();
+  resetMemory.addEventListener("click", buildMemoryGame);
+}
 
 const wishes = [
   "Apuuu, you are not behind. You are becoming exactly who you were meant to become.",
@@ -315,12 +326,14 @@ const wishText = document.querySelector("#wishText");
 const newWish = document.querySelector("#newWish");
 let lastWishIndex = -1;
 
-newWish.addEventListener("click", () => {
-  let nextIndex = Math.floor(Math.random() * wishes.length);
-  if (nextIndex === lastWishIndex) {
-    nextIndex = (nextIndex + 1) % wishes.length;
-  }
-  lastWishIndex = nextIndex;
-  wishText.textContent = wishes[nextIndex];
-  updateWishCount();
-});
+if (newWish && wishText) {
+  newWish.addEventListener("click", () => {
+    let nextIndex = Math.floor(Math.random() * wishes.length);
+    if (nextIndex === lastWishIndex) {
+      nextIndex = (nextIndex + 1) % wishes.length;
+    }
+    lastWishIndex = nextIndex;
+    wishText.textContent = wishes[nextIndex];
+    updateWishCount();
+  });
+}
